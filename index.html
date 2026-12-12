@@ -1,17 +1,135 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BoostHub</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoostHub</title>
 <style>
-:root{--bg:#080d18;--panel:#111c30;--line:#263958;--blue:#4b9cff;--cyan:#82d7ff;--txt:#f4f7ff;--muted:#9eacc3}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#102e58 0,transparent 42%),var(--bg);color:var(--txt);font:15px system-ui,sans-serif}.wrap{max-width:950px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 20px;gap:12px}.logo{font-size:23px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--blue)}nav{display:flex;gap:8px;flex-wrap:wrap}.nav,button{border:0;border-radius:11px;padding:11px 14px;font-weight:750;cursor:pointer}.nav{background:transparent;color:var(--muted)}.nav.active{background:#172b49;color:white}.primary{background:linear-gradient(100deg,#3688ff,#65c9ff);color:#061326}.secondary{background:#1c2c46;color:white;border:1px solid #355071}.pill{font-size:12px;border:1px solid #365277;padding:7px 10px;border-radius:30px;color:#bcdcff}main{padding:30px 0}h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted)}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.card,.stat{background:linear-gradient(145deg,#15243b,#101827);border:1px solid var(--line);border-radius:17px;padding:18px}.stat small{display:block;color:var(--muted)}.num{font-size:28px;font-weight:850;margin-top:5px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar{height:8px;background:#253752;border-radius:20px;margin:12px 0}.bar i{display:block;width:45%;height:100%;background:linear-gradient(90deg,#438fff,#81d9ff);border-radius:20px}.linkbox{background:#0a1424;border:1px solid #314967;border-radius:11px;padding:13px;overflow-wrap:anywhere;color:#c8ddfa;font-size:13px;margin:12px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}input{width:100%;background:#0a1424;border:1px solid #355071;border-radius:10px;color:white;padding:13px;font:inherit;margin:8px 0 14px}.hidden{display:none!important}.notice{font-size:12px;color:#b8c8df;background:#13223a;padding:11px;border-radius:10px;margin-top:13px}.loginbox{max-width:570px;margin:60px auto;text-align:center}.loginbox .card{padding:30px}.tag{font-size:11px;color:#a9d8ff;background:#18345a;border-radius:30px;padding:5px 9px;font-weight:800}footer{border-top:1px solid var(--line);padding:18px 0;color:#8091aa;font-size:12px;margin-top:30px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="wrap">
-<header class="top"><div class="logo">Boost<span>Hub</span></div><nav id="nav" class="hidden"><button class="nav active" data-page="home">Home</button><button class="nav" data-page="help">Get a link to help</button><button class="nav" data-page="submit">Submit your link</button></nav><span class="pill" id="userPill">NOT SIGNED IN</span></header>
-<section id="login" class="loginbox"><div class="eyebrow">Creator community</div><h1>Grow together with <span style="color:var(--blue)">BoostHub</span></h1><p class="muted">Sign in with Discord to open your creator dashboard.</p><div class="card"><button class="primary" style="width:100%;font-size:16px" onclick="location.href='/api/login'">Continue with Discord</button><p class="notice">BoostHub will only receive your basic Discord profile after you authorize the sign-in.</p></div></section>
-<main id="home" class="hidden"><div class="eyebrow">Your dashboard</div><h1>Welcome back<span style="color:var(--blue)">.</span></h1><p class="muted">Help creators, earn credits, and submit your own link.</p><section class="grid"><div class="stat"><small>🔥 Streak</small><div class="num">0 days</div></div><div class="stat"><small>🤝 People helped</small><div class="num" id="helped">0</div></div><div class="stat"><small>✦ Credits</small><div class="num" id="credits">0</div></div><div class="stat"><small>🏆 Level</small><div class="num">New</div></div></section><div class="cols"><section class="card"><h2>Your progress</h2><div class="row"><span class="muted">Getting started</span><b>0%</b></div><div class="bar"><i></i></div><p class="muted">Help creators to earn credits. Submitting your own link costs 3 credits.</p><div class="actions"><button class="primary" onclick="go('help')">Help a creator</button><button class="secondary" onclick="go('submit')">Submit my link</button></div></section><section class="card"><h2>Your latest submission</h2><p class="muted" id="mySubmission">You haven't submitted a link yet.</p><span class="tag">PERSONAL DASHBOARD</span></section></div></main>
-<main id="help" class="hidden"><div class="eyebrow">Featured help task</div><h1>Help this creator</h1><section class="card"><span class="tag">BOOSTHUB FEATURED LINK</span><p class="muted">Open the featured TikTok link, complete the requested help there, then return here.</p><div class="linkbox">https://pro.tiktok.com/t/ZT95EUpaYyBAK-EoKvq/</div><a class="primary" style="display:inline-block;text-decoration:none;padding:12px 15px;border-radius:11px;font-weight:800" href="https://pro.tiktok.com/t/ZT95EUpaYyBAK-EoKvq/" target="_blank" rel="noopener">Open TikTok ↗</a><button class="secondary" onclick="alert('Credit tracking will be enabled when the database is connected. Only claim after genuinely helping.')">I helped</button></section></main>
-<main id="submit" class="hidden"><div class="eyebrow">Use your credits</div><h1>Submit your link</h1><section class="card"><p class="muted">Submitting costs 3 credits. Enter your TikTok URL below.</p><input id="tiktok" type="url" placeholder="https://www.tiktok.com/..."><button class="primary" onclick="alert('Link submission and credit balances need the database setup next.')">Submit for 3 credits</button></section></main>
-<footer>BoostHub · Discord sign-in prototype. Credit balances, streaks, and shared submissions require a database before launch.</footer></div>
+:root{--bg:#090b14;--panel:#121629;--panel2:#191f35;--line:#2a3150;--text:#f5f6ff;--muted:#9da8c5;--purple:#9865ff;--pink:#c18cff;--green:#45d6a0;--red:#ff718b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#251449 0,transparent 38%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:238px;flex-shrink:0;background:#0c1020;border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px;font-size:21px;font-weight:900}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ad5cff,#5558e9);display:grid;place-items:center;box-shadow:0 8px 25px #8b5cf655}.navlabel{font-size:10px;letter-spacing:1.5px;color:#707c9d;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab3cc;text-align:left;padding:12px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#241b40;color:white}.nav button.active{box-shadow:inset 3px 0 var(--purple)}.side-note{margin-top:auto;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px;color:var(--muted);font-size:12px;line-height:1.5}.main{flex:1;min-width:0;max-width:1500px;margin:auto;padding:29px 34px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}.eyebrow{color:#b79aff;font-size:11px;letter-spacing:1.8px;font-weight:850}.top h1{font-size:27px;margin:6px 0 0}.profile{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:13px}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9b51e9,#4f55dc);display:grid;place-items:center;font-weight:850}.muted{color:var(--muted)}.welcome{padding:26px;border:1px solid #59428d;border-radius:19px;background:linear-gradient(110deg,#382168,#25204c 58%,#172448);margin-bottom:18px;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;right:7%;top:-48px;font-size:180px;color:#ffffff0c}.welcome h2{font-size:25px;margin:0 0 8px}.welcome p{margin:0;color:#d0c8eb}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel{background:linear-gradient(145deg,#151b30,#101525);border:1px solid var(--line);border-radius:16px;padding:19px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:11px;background:#292044;display:grid;place-items:center;color:#c4a7ff}.stat strong{display:block;font-size:28px;margin-top:12px}.stat small{color:var(--green)}.columns{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}.panel h3{margin:0 0 16px;font-size:16px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.action{border:1px solid var(--line);background:#171e33;color:white;border-radius:13px;padding:15px;text-align:left;min-height:90px}.action:hover{border-color:var(--purple);background:#211b3c}.action b{display:block;margin:7px 0 4px}.action span{font-size:12px;color:var(--muted)}.activity-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0}.activity-icon{width:34px;height:34px;display:grid;place-items:center;background:#24203b;border-radius:10px}.activity-row small{display:block;color:var(--muted);margin-top:3px}.page{display:none}.page.active{display:block}.page-head{margin:4px 0 20px}.page-head h2{font-size:25px;margin:6px 0}.task,.reward,.person{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}.task:last-child,.reward:last-child,.person:last-child{border:0}.task p,.reward p{margin:5px 0 0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:800;background:linear-gradient(100deg,#8754f5,#b16aff);color:white}.btn.secondary{background:#252d49;border:1px solid #394465}.btn:disabled{opacity:.45;cursor:not-allowed}.field{width:100%;margin:9px 0 13px;padding:12px 13px;background:#0b1121;color:white;border:1px solid #394465;border-radius:10px}.notice{font-size:12px;color:#d0c4ef;background:#211a38;border:1px solid #40315f;border-radius:10px;padding:12px;line-height:1.5}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #39415e;border-radius:12px}.rank{font-weight:900;color:#c3a6ff;width:27px}.bar{height:8px;background:#29314b;border-radius:20px;margin:12px 0}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8754f5,#c18cff);border-radius:20px}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:17px;color:#7783a1;font-size:12px}
+@media(max-width:850px){.sidebar{width:190px}.main{padding:23px 20px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:13px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px}.navlabel,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.main{padding:20px 14px 35px}.top h1{font-size:22px}.stats{gap:9px}.stat,.panel{padding:14px}.columns{grid-template-columns:1fr}.profile .profile-name{display:none}.welcome{padding:21px}.actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">B</div><span>Boost<span style="color:#b99aff">Hub</span></span></div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav" id="nav">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="earn">✦ Earn CP</button>
+    <button data-page="submit">↗ Submit link</button>
+    <button data-page="rewards">◇ Rewards</button>
+    <button data-page="leaderboard">♛ Leaderboard</button>
+    <button data-page="profile">◉ Profile</button>
+    <button data-page="settings">⚙ Settings</button>
+  </nav></div>
+  <div class="side-note">✨ <b>Creator community</b><br>Help creators grow together. This preview uses demo data until the backend and database are connected.</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">CREATOR COMMUNITY</div><h1 id="pageTitle">Dashboard</h1></div><div class="profile"><div class="avatar" id="avatar">T</div><div class="profile-name"><b id="username">Demo Creator</b><div class="muted" style="font-size:11px">Level 1 · New creator</div></div></div></header>
+
+<section class="page active" id="dashboard">
+  <div class="welcome"><div class="eyebrow">YOUR CREATOR SPACE</div><h2>Welcome back, <span id="welcomeName">Creator</span> ✨</h2><p>Your next milestone starts with helping someone today.</p></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-head">✦ CP Balance <span class="stat-icon">✧</span></div><strong id="cpBalance">0</strong><small>Demo balance</small></div>
+    <div class="stat"><div class="stat-head">🤝 People helped <span class="stat-icon">♡</span></div><strong id="helpCount">0</strong><small>Keep building community</small></div>
+    <div class="stat"><div class="stat-head">♛ Current level <span class="stat-icon">♛</span></div><strong>Level 1</strong><small>New creator</small></div>
+    <div class="stat"><div class="stat-head">🔥 Streak <span class="stat-icon">✦</span></div><strong>0 days</strong><small>Start your first day</small></div>
+  </div>
+  <div class="columns">
+    <section class="panel"><h3>Quick actions</h3><div class="actions">
+      <button class="action" data-go="earn">✦<b>Earn CP</b><span>Help another creator</span></button>
+      <button class="action" data-go="submit">↗<b>Submit a link</b><span>Share your TikTok</span></button>
+      <button class="action" data-go="rewards">◇<b>Explore rewards</b><span>See what you can unlock</span></button>
+      <button class="action" data-go="leaderboard">♛<b>Leaderboard</b><span>See creator rankings</span></button>
+    </div></section>
+    <section class="panel"><h3>Recent activity</h3><div id="activity" class="empty">No activity yet. Your activity will appear here.</div></section>
+  </div>
+</section>
+
+<section class="page" id="earn">
+  <div class="page-head"><div class="eyebrow">GIVE A BOOST</div><h2>Earn Creator Points</h2><p class="muted">Help another creator, then record your help. Demo buttons only change this preview on this device.</p></div>
+  <section class="panel"><h3>Featured creator task</h3><div class="task"><div><b>Featured TikTok</b><p>Open the creator's public link and follow the task rules.</p></div><a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">Open TikTok ↗</a></div><div class="notice">Only claim a task after completing its stated action honestly. CP rewards are simulated in this preview and are not stored on a server.</div><button class="btn" style="margin-top:15px" id="claimHelp">I completed the task · +1 demo CP</button></section>
+</section>
+
+<section class="page" id="submit">
+  <div class="page-head"><div class="eyebrow">SHARE YOUR CONTENT</div><h2>Submit your TikTok link</h2><p class="muted">A submission costs 3 CP in the planned system.</p></div>
+  <section class="panel"><h3>Your link</h3><label for="tiktokLink" class="muted">TikTok URL</label><input class="field" id="tiktokLink" type="url" placeholder="https://www.tiktok.com/@username/video/..."><button class="btn" id="submitLink">Submit for 3 CP</button><p class="muted" id="submitMessage" style="font-size:13px;margin-top:12px">This preview cannot publish or save submissions yet.</p></section>
+</section>
+
+<section class="page" id="rewards">
+  <div class="page-head"><div class="eyebrow">UNLOCK MORE</div><h2>Rewards</h2><p class="muted">Example reward ideas. No real rewards are issued in this preview.</p></div>
+  <section class="panel">
+    <div class="reward"><div><b>Creator Spotlight</b><p>Feature your profile in the community.</p></div><b>25 CP</b></div>
+    <div class="reward"><div><b>Profile Badge</b><p>Show a special supporter badge.</p></div><b>50 CP</b></div>
+    <div class="reward"><div><b>Featured Link</b><p>Get a featured placement for your link.</p></div><b>100 CP</b></div>
+  </section>
+</section>
+
+<section class="page" id="leaderboard">
+  <div class="page-head"><div class="eyebrow">COMMUNITY STANDINGS</div><h2>Leaderboard</h2><p class="muted">Sample entries for layout preview only.</p></div>
+  <section class="panel">
+    <div class="person"><span class="rank">01</span><b>CreatorNova</b><span class="muted">120 CP</span></div>
+    <div class="person"><span class="rank">02</span><b>PixelVibes</b><span class="muted">95 CP</span></div>
+    <div class="person"><span class="rank">03</span><b>StarryEdits</b><span class="muted">72 CP</span></div>
+    <div class="person"><span class="rank">04</span><b id="leaderName">Demo Creator</b><span class="muted" id="leaderCP">0 CP</span></div>
+  </section>
+</section>
+
+<section class="page" id="profile">
+  <div class="page-head"><div class="eyebrow">YOUR ACCOUNT</div><h2>Profile</h2><p class="muted">Your public creator information.</p></div>
+  <section class="panel"><div class="profile" style="display:inline-flex"><div class="avatar" id="profileAvatar">T</div><b id="profileName">Demo Creator</b></div><p class="muted">Discord account connection will appear here once the login API is completed.</p><div class="notice">This dashboard is currently a front-end preview. It does not yet verify Discord sessions.</div></section>
+</section>
+
+<section class="page" id="settings">
+  <div class="page-head"><div class="eyebrow">PREFERENCES</div><h2>Settings</h2></div>
+  <section class="panel"><h3>Display name</h3><input class="field" id="nameInput" maxlength="24" placeholder="Choose a demo display name"><button class="btn" id="saveName">Save preview name</button><p class="muted" style="font-size:12px">Saved only in this browser preview. It is not your Discord account name.</p></section>
+</section>
+<footer>BoostHub · Dashboard preview. Real Discord sessions, CP balances, task verification, submissions, rewards and leaderboard need server-side APIs and a database.</footer>
+</main>
+</div>
 <script>
-let currentPage='home';function go(p){['home','help','submit'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));currentPage=p;window.scrollTo(0,0)}
-document.querySelectorAll('.nav').forEach(x=>x.onclick=()=>go(x.dataset.page));
-(async()=>{try{const r=await fetch('/api/me');if(!r.ok)return;const d=await r.json();document.getElementById('login').classList.add('hidden');document.getElementById('nav').classList.remove('hidden');document.getElementById('home').classList.remove('hidden');document.getElementById('userPill').textContent=d.username||'SIGNED IN';}catch(e){}})();
-</script></body></html>
+let demoCP=0,helped=0,displayName="Demo Creator";
+const pages=["dashboard","earn","submit","rewards","leaderboard","profile","settings"];
+function showPage(page){
+ if(!pages.includes(page))return;
+ pages.forEach(p=>document.getElementById(p).classList.toggle("active",p===page));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const labels={dashboard:"Dashboard",earn:"Earn CP",submit:"Submit link",rewards:"Rewards",leaderboard:"Leaderboard",profile:"Profile",settings:"Settings"};
+ document.getElementById("pageTitle").textContent=labels[page];window.scrollTo(0,0);
+}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+function update(){
+ document.getElementById("cpBalance").textContent=demoCP;
+ document.getElementById("helpCount").textContent=helped;
+ document.getElementById("leaderCP").textContent=demoCP+" CP";
+}
+function activity(message){
+ const box=document.getElementById("activity");
+ if(box.classList.contains("empty")){box.className="";box.textContent="";}
+ const row=document.createElement("div");row.className="activity-row";
+ const icon=document.createElement("div");icon.className="activity-icon";icon.textContent="✦";
+ const label=document.createElement("div");label.textContent=message;
+ row.append(icon,label);box.prepend(row);
+}
+document.getElementById("claimHelp").addEventListener("click",()=>{
+ demoCP++;helped++;update();activity("Demo task marked complete · +1 CP");document.getElementById("claimHelp").disabled=true;document.getElementById("claimHelp").textContent="Demo task already claimed";
+});
+document.getElementById("submitLink").addEventListener("click",()=>{
+ const input=document.getElementById("tiktokLink"),msg=document.getElementById("submitMessage");
+ if(!/^https:\/\/(www\.)?tiktok\.com\//i.test(input.value.trim())){msg.textContent="Enter a valid TikTok URL starting with https://www.tiktok.com/";return;}
+ if(demoCP<3){msg.textContent="You need 3 demo CP. Earn points in the Earn CP tab first.";return;}
+ demoCP-=3;update();activity("Demo TikTok link submitted · −3 CP");msg.textContent="Demo submission recorded in this page only. It was not sent to a server.";input.value="";
+});
+document.getElementById("saveName").addEventListener("click",()=>{
+ const value=document.getElementById("nameInput").value.trim();if(!value)return;
+ displayName=value;
+ ["username","welcomeName","profileName","leaderName"].forEach(id=>document.getElementById(id).textContent=displayName);
+ ["avatar","profileAvatar"].forEach(id=>document.getElementById(id).textContent=displayName[0].toUpperCase());
+ activity("Preview display name updated"); 
+});
+</script>
+</body>
+</html>
